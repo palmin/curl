@@ -547,6 +547,11 @@ static CURLcode post_per_transfer(struct per_transfer *per,
   *retryp = FALSE;
   *delay = 0; /* for no retry, keep it zero */
 
+  /* Clear OSC 9;4 progress for non-parallel transfers */
+  if(global && global->osc94_progress && !global->parallel) {
+    tool_osc94_emit_progress(0, 0, 0, 0, TRUE);
+  }
+
   if(!curl || !config)
     return result;
 

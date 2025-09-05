@@ -225,6 +225,7 @@ static const struct LongShort aliases[]= {
   {"ntlm",                       ARG_BOOL, ' ', C_NTLM},
   {"ntlm-wb",                    ARG_BOOL|ARG_DEPR, ' ', C_NTLM_WB},
   {"oauth2-bearer",              ARG_STRG|ARG_CLEAR, ' ', C_OAUTH2_BEARER},
+  {"osc94-progress",             ARG_BOOL|ARG_NO, ' ', C_OSC94_PROGRESS},
   {"out-null",                   ARG_BOOL, ' ', C_OUT_NULL},
   {"output",                     ARG_FILE, 'o', C_OUTPUT},
   {"output-dir",                 ARG_STRG, ' ', C_OUTPUT_DIR},
@@ -1958,6 +1959,9 @@ static ParameterError opt_bool(struct OperationConfig *config,
     break;
   case C_PROGRESS_BAR: /* --progress-bar */
     global->progressmode = toggle ? CURL_PROGRESS_BAR : CURL_PROGRESS_STATS;
+    break;
+  case C_OSC94_PROGRESS: /* --osc94-progress */
+    global->osc94_progress = toggle;
     break;
   case C_HTTP0_9: /* --http0.9 */
     config->http09_allowed = toggle;

@@ -36,4 +36,10 @@ bool progress_meter(CURLM *multi,
                     bool final);
 void progress_finalize(struct per_transfer *per);
 
+/* Output OSC 9;4 progress sequences for transfers as
+   controlled by --osc94-progress argument */
+void tool_osc94_emit_progress(curl_off_t dltotal, curl_off_t dlnow,
+                               curl_off_t ultotal, curl_off_t ulnow,
+                               bool final);
+
 #endif /* HEADER_CURL_TOOL_PROGRESS_H */

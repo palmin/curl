@@ -175,12 +175,14 @@ DPAGES = \
   no-clobber.md \
   no-keepalive.md \
   no-npn.md \
+  no-osc94-progress.md \
   no-progress-meter.md \
   no-sessionid.md \
   noproxy.md \
   ntlm-wb.md \
   ntlm.md \
   oauth2-bearer.md \
+  osc94-progress.md \
   output-dir.md \
   out-null.md \
   output.md \

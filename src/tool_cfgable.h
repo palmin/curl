@@ -383,6 +383,7 @@ struct GlobalConfig {
   BIT(silent);                    /* do not show messages, --silent given */
   BIT(noprogress);                /* do not show progress bar */
   BIT(isatty);                    /* Updated internally if output is a tty */
+  BIT(osc94_progress);            /* enable OSC 9;4 progress reporting */
   BIT(trace_set);                 /* --trace-config has been used */
 };
 

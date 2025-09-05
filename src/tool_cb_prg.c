@@ -27,6 +27,7 @@
 #include "tool_cb_prg.h"
 #include "tool_util.h"
 #include "tool_operate.h"
+#include "tool_progress.h"
 #include "terminal.h"
 
 #include "memdebug.h" /* keep this as LAST include */
@@ -217,6 +218,13 @@ int tool_progress_cb(void *clientp,
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
+    /* Output OSC 9;4 progress sequences if enabled */
+    if(global && global->osc94_progress)
+      tool_osc94_emit_progress(dltotal, dlnow, ultotal, ulnow, FALSE);
+  }
+  else if(global && global->osc94_progress) {
+    /* Output OSC 9;4 indeterminate progress */
+    tool_osc94_emit_progress(0, 0, 0, 0, FALSE);
   }
   fflush(bar->out);
   bar->prev = point;

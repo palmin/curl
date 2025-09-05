@@ -144,6 +144,48 @@ static unsigned int speedindex;
 static bool indexwrapped;
 static struct speedcount speedstore[SPEEDCNT];
 
+/* Output OSC 9;4 progress sequences for transfers
+ * Based on ConEmu specification:
+ * https://conemu.github.io/en/AnsiEscapeCodes.html#ConEmu_specific_OSC
+ */
+void tool_osc94_emit_progress(curl_off_t dltotal, curl_off_t dlnow,
+                               curl_off_t ultotal, curl_off_t ulnow,
+                               bool final)
+{
+  if(final) {
+    /* Clear progress on completion */
+    fprintf(tool_stderr, "\033]9;4;0;0\007");
+  }
+  else if(dltotal > 0 || ultotal > 0) {
+    /* Calculate percentage for determinate progress */
+    curl_off_t percent = 0;
+    curl_off_t total = dltotal + ultotal;
+    curl_off_t current = dlnow + ulnow;
+
+    if(total > 0) {
+      percent = current < (CURL_OFF_T_MAX/100) ?
+                (current * 100 / total) :
+                (current / (total/100));
+      /* Clamp to 0-100 range */
+      if(percent > 100)
+        percent = 100;
+      if(percent < 0)
+        percent = 0;
+      /* Output OSC 9;4 sequence with progress value */
+      fprintf(tool_stderr, "\033]9;4;1;%ld\007", (long)percent);
+    }
+    else {
+      /* Indeterminate progress when size is unknown */
+      fprintf(tool_stderr, "\033]9;4;3;\007");
+    }
+  }
+  else {
+    /* Indeterminate progress when size is unknown */
+    fprintf(tool_stderr, "\033]9;4;3;\007");
+  }
+  fflush(tool_stderr);
+}
+
 /*
   |DL% UL%  Dled  Uled  Xfers  Live Total     Current  Left    Speed
   |  6 --   9.9G     0     2     2   0:00:40  0:00:02  0:00:37 4087M
@@ -156,6 +198,22 @@ bool progress_meter(CURLM *multi,
   static bool header = FALSE;
   struct curltime now;
   timediff_t diff;
+
+  /* Output OSC 9;4 progress sequences if enabled */
+  if(global->osc94_progress) {
+    struct per_transfer *per;
+    curl_off_t all_dlnow = all_dlalready;
+    curl_off_t all_ulnow = all_ulalready;
+
+    /* Calculate totals from all transfers */
+    for(per = transfers; per; per = per->next) {
+      all_dlnow += per->dlnow;
+      all_ulnow += per->ulnow;
+    }
+
+    tool_osc94_emit_progress(all_dltotal, all_dlnow, all_ultotal, all_ulnow,
+                              final);
+  }
 
   if(global->noprogress || global->silent)
     return FALSE;

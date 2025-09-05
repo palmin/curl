@@ -161,6 +161,7 @@ my %opts = (
     '--no-keepalive' => 1,
     '--no-progress-meter' => 1,
     '--no-clobber' => 1,
+    '--no-osc94-progress' => 1,
 
     # pretend these options without -no exist in curl.1 and tool_listhelp.c
     '--alpn' => 6,
@@ -172,6 +173,7 @@ my %opts = (
     '--sessionid' => 6,
     '--progress-meter' => 6,
     '--clobber' => 6,
+    '--osc94-progress' => 6,
 
     # deprecated options do not need to be in tool_help.c nor curl.1
     '--krb4' => 6,

@@ -23,3 +23,8 @@ response data to the terminal.
 If you prefer a progress bar instead of the regular meter, --progress-bar is
 your friend. You can also disable the progress meter completely with the
 --silent option.
+
+For terminals that support OSC 9;4 escape sequences, you can use
+--osc94-progress to enable progress reporting that can be displayed in the
+terminal's UI elements (like taskbars or title bars). This works even when
+the regular progress meter is disabled.

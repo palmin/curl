@@ -139,12 +139,14 @@
 --no-clobber                         7.83.0
 --no-keepalive                       7.18.0
 --no-npn                             7.36.0
+--no-osc94-progress                  8.13.0
 --no-progress-meter                  7.67.0
 --no-sessionid                       7.16.0
 --noproxy                            7.19.4
 --ntlm                               7.10.6
 --ntlm-wb                            7.22.0
 --oauth2-bearer                      7.33.0
+--osc94-progress                     8.13.0
 --out-null                           8.16.0
 --output (-o)                        4.0
 --output-dir                         7.73.0
